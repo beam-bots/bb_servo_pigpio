@@ -27,14 +27,6 @@ if Code.ensure_loaded?(Igniter) do
     alias Igniter.Project.Formatter
 
     @impl Igniter.Mix.Task
-    def info(_argv, _parent) do
-      %Igniter.Mix.Task.Info{
-        schema: [robot: :string],
-        aliases: [r: :robot]
-      }
-    end
-
-    @impl Igniter.Mix.Task
     def igniter(igniter) do
       igniter
       |> Formatter.import_dep(:bb_servo_pigpio)
@@ -45,11 +37,19 @@ if Code.ensure_loaded?(Igniter) do
       """
       bb_servo_pigpio: add actuators/sensors to your joints. Example:
 
-          joint :shoulder, type: :revolute do
-            limit lower: ~u(-45 degree), upper: ~u(45 degree), velocity: ~u(60 degree_per_second)
+          joint :shoulder do
+            type :revolute
+
+            limit lower: ~u(-45 degree),
+                  upper: ~u(45 degree),
+                  velocity: ~u(60 degree_per_second),
+                  effort: ~u(1 newton_meter)
 
             actuator :servo, {BB.Servo.Pigpio.Actuator, pin: 17}
             sensor :feedback, {BB.Sensor.OpenLoopPositionEstimator, actuator: :servo}
+
+            link :arm do
+            end
           end
 
       The estimator is part of the wiring, not an extra: `BB.Robot.State` is

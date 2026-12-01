@@ -28,11 +28,19 @@ defmodule BB.Servo.Pigpio do
 
   Define a joint with servo actuator in your robot DSL:
 
-      joint :shoulder, type: :revolute do
-        limit lower: ~u(-45 degree), upper: ~u(45 degree), velocity: ~u(60 degree_per_second)
+      joint :shoulder do
+        type :revolute
+
+        limit lower: ~u(-45 degree),
+              upper: ~u(45 degree),
+              velocity: ~u(60 degree_per_second),
+              effort: ~u(1 newton_meter)
 
         actuator :servo, {BB.Servo.Pigpio.Actuator, pin: 17}
         sensor :feedback, {BB.Sensor.OpenLoopPositionEstimator, actuator: :servo}
+
+        link :arm do
+        end
       end
 
   The actuator automatically derives its configuration from the joint limits - no need
