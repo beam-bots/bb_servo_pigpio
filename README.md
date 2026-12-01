@@ -15,6 +15,14 @@ SPDX-License-Identifier: Apache-2.0
 [![REUSE status](https://api.reuse.software/badge/github.com/beam-bots/bb_servo_pigpio)](https://api.reuse.software/info/github.com/beam-bots/bb_servo_pigpio)
 [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/beam-bots/bb_servo_pigpio)
 
+> [!WARNING]
+> **This package is deprecated and no longer maintained.** It depends on the
+> [pigpio](https://github.com/joan2937/pigpio) daemon, which is no longer
+> developed: its last release was in 2021, and it does not run on the
+> Raspberry Pi 5. To drive RC servos from a Raspberry Pi, use
+> [`bb_servo_pca9685`](https://github.com/beam-bots/bb_servo_pca9685) with a
+> PCA9685 PWM board instead.
+
 # BB.Servo.Pigpio
 
 BB integration for driving RC servos via pigpio on Raspberry Pi.
