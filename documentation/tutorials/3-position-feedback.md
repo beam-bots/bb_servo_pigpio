@@ -45,12 +45,14 @@ defmodule MyRobot do
   end
 
   topology do
-    link :base do
+    link :base_link do
       joint :pan do
         type :revolute
 
-        limit lower: ~u(-90 degree), upper: ~u(90 degree),
-              velocity: ~u(60 degree_per_second), effort: ~u(1 newton_meter)
+        limit lower: ~u(-90 degree),
+              upper: ~u(90 degree),
+              velocity: ~u(60 degree_per_second),
+              effort: ~u(1 newton_meter)
 
         actuator :servo, {BB.Servo.Pigpio.Actuator, pin: 17}
         sensor :feedback, {BB.Sensor.OpenLoopPositionEstimator, actuator: :servo}
@@ -144,7 +146,7 @@ Subscribe to the sensor's JointState messages:
 # topology — every link and joint from the root, not just the joint it hangs
 # off. Messages are dispatched to the exact published path and its ancestors,
 # so a short path matches nothing at all.
-{:ok, _} = BB.subscribe(MyRobot, [:sensor, :base, :pan, :feedback])
+{:ok, _} = BB.subscribe(MyRobot, [:sensor, :base_link, :pan, :feedback])
 
 # In your GenServer or process. Subscribers receive `{:bb, path, message}`.
 def handle_info({:bb, _path, %BB.Message{payload: %BB.Message.Sensor.JointState{} = joint_state}}, state) do
@@ -177,7 +179,7 @@ defmodule PositionLogger do
   end
 
   def init(robot) do
-    {:ok, _} = BB.subscribe(robot, [:sensor, :base, :pan, :feedback])
+    {:ok, _} = BB.subscribe(robot, [:sensor, :base_link, :pan, :feedback])
     {:ok, %{robot: robot}}
   end
 
@@ -217,7 +219,7 @@ Wait for the servo to reach its target position:
 defmodule ServoHelper do
   def move_and_wait(robot, actuator, target, timeout \\ 5000) do
     # Subscribe to sensor updates
-    {:ok, _} = BB.subscribe(robot, [:sensor, :base, :pan, :feedback])
+    {:ok, _} = BB.subscribe(robot, [:sensor, :base_link, :pan, :feedback])
 
     with :ok <- BB.Actuator.set_position(robot, actuator, target) do
       wait_for_position(target, timeout)

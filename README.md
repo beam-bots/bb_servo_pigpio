@@ -24,7 +24,15 @@ connected to Raspberry Pi GPIO pins using the pigpio daemon.
 
 ## Installation
 
-Add `bb_servo_pigpio` to your list of dependencies in `mix.exs`:
+Install with [Igniter](https://hexdocs.pm/igniter):
+
+```bash
+mix igniter.install bb_servo_pigpio
+```
+
+This adds the dependency and formatter configuration, and prints an example
+joint. Or add `bb_servo_pigpio` to your list of dependencies in `mix.exs` by
+hand:
 
 ```elixir
 def deps do
@@ -37,7 +45,7 @@ end
 ## Requirements
 
 - Raspberry Pi with pigpio daemon running (`sudo pigpiod`)
-- BB framework (`~> 0.25`)
+- BB framework (`~> 0.30`)
 
 ## Usage
 
@@ -65,8 +73,10 @@ defmodule MyRobot do
       joint :shoulder do
         type :revolute
 
-        limit lower: ~u(-45 degree), upper: ~u(45 degree),
-              velocity: ~u(60 degree_per_second), effort: ~u(1 newton_meter)
+        limit lower: ~u(-45 degree),
+              upper: ~u(45 degree),
+              velocity: ~u(60 degree_per_second),
+              effort: ~u(1 newton_meter)
 
         actuator :servo, {BB.Servo.Pigpio.Actuator, pin: 17}
         sensor :feedback, {BB.Sensor.OpenLoopPositionEstimator, actuator: :servo}

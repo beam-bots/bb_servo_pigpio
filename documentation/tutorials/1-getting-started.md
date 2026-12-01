@@ -64,35 +64,36 @@ Verify pigpiod is running:
 pigs t  # Should return the current tick count
 ```
 
-### 2. Add Dependencies
+### 2. Install the Package
 
-Add `bb_servo_pigpio` and `pigpiox` to your `mix.exs`:
-
-```elixir
-def deps do
-  [
-    {:bb, "~> 0.18"},
-    {:bb_servo_pigpio, "~> 0.6.0"},
-    {:pigpiox, "~> 0.1"}
-  ]
-end
-```
-
-Then fetch dependencies:
+Install `bb_servo_pigpio` with its [Igniter](https://hexdocs.pm/igniter) installer.
+In a project that already uses BB:
 
 ```bash
-mix deps.get
+mix igniter.install bb_servo_pigpio
 ```
 
-### 3. Configure Pigpiox (Optional)
+To start a new project, install BB and `bb_servo_pigpio` together:
 
-By default, pigpiox connects to pigpiod on localhost. If running remotely:
-
-```elixir
-# config/config.exs
-config :pigpiox,
-  host: "192.168.1.100"  # IP of your Raspberry Pi
+```bash
+mix igniter.new my_robot --install bb,bb_servo_pigpio
 ```
+
+The BB installer creates a robot module and adds it to your application's
+supervision tree. It also asks which Nx backend to use.
+
+The `bb_servo_pigpio` installer:
+
+- adds the latest `bb_servo_pigpio` release to `deps` in `mix.exs` and fetches it
+- adds `:bb_servo_pigpio` to `import_deps` in `.formatter.exs`
+- prints an example joint
+
+It doesn't change your robot. [Basic Usage](2-basic-usage.md) shows how to add
+a servo joint.
+
+You don't need to add `pigpiox` yourself. `bb_servo_pigpio` depends on it.
+`pigpiox` always connects to pigpiod on `localhost`, so run your application on
+the Raspberry Pi itself.
 
 ## Verify Your Setup
 

@@ -15,7 +15,8 @@ This tutorial shows you how to define a servo-controlled joint in your BB robot.
 
 ## Defining a Robot with a Servo Joint
 
-Create a robot module with a revolute joint controlled by a servo:
+Create a robot module with a revolute joint controlled by a servo. If the BB
+installer created your robot module, add the joint to that module instead:
 
 ```elixir
 defmodule MyRobot do
@@ -36,7 +37,7 @@ defmodule MyRobot do
   end
 
   topology do
-    link :base do
+    link :base_link do
       joint :pan do
         type :revolute
 
@@ -102,7 +103,8 @@ your servo has different endpoints.
 
 ## Starting the Robot
 
-Start your robot in your application supervision tree:
+Start your robot in your application supervision tree. The BB installer has
+already done this for the robot module it created.
 
 ```elixir
 defmodule MyApp.Application do
@@ -146,7 +148,7 @@ them.
 
 Send position commands to the actuator. An actuator can be addressed by its
 unique name, as below, or by its full path through the topology
-(`[:base, :pan, :servo]` here):
+(`[:base_link, :pan, :servo]` here):
 
 ```elixir
 # Move to centre (0 degrees)
@@ -229,12 +231,14 @@ defmodule PanTiltRobot do
   end
 
   topology do
-    link :base do
+    link :base_link do
       joint :pan do
         type :revolute
 
-        limit lower: ~u(-90 degree), upper: ~u(90 degree),
-              velocity: ~u(90 degree_per_second), effort: ~u(1 newton_meter)
+        limit lower: ~u(-90 degree),
+              upper: ~u(90 degree),
+              velocity: ~u(90 degree_per_second),
+              effort: ~u(1 newton_meter)
 
         # Component names are unique across the whole robot, so each servo and
         # estimator needs its own name — not `:servo` twice.
@@ -245,8 +249,10 @@ defmodule PanTiltRobot do
           joint :tilt do
             type :revolute
 
-            limit lower: ~u(-45 degree), upper: ~u(45 degree),
-                  velocity: ~u(60 degree_per_second), effort: ~u(1 newton_meter)
+            limit lower: ~u(-45 degree),
+                  upper: ~u(45 degree),
+                  velocity: ~u(60 degree_per_second),
+                  effort: ~u(1 newton_meter)
 
             actuator :tilt_servo, {BB.Servo.Pigpio.Actuator, pin: 18}
             sensor :tilt_feedback, {BB.Sensor.OpenLoopPositionEstimator, actuator: :tilt_servo}
